@@ -1,0 +1,34 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+optimizer = true
+optimizer-runs = 200
+via_ir = true
+
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+    "forge-std/=lib/forge-std/src/",
+    "@chainlink/contracts-ccip/=lib/ccip/contracts/",
+    "@uniswap/v3-periphery/=lib/v3-periphery/",
+    "@uniswap/v3-core/=lib/v3-core/"
+]
+
+# 提取.env 的值
+[rpc_endpoints]
+base_sepolia = "${BASE_SEPOLIA_RPC}"
+eth_sepolia = "${ETH_SEPOLIA_RPC}"
+
+abr_mainnet = "${ABR_MAINNET_RPC}"
+eth_mainnet = "${ETH_MAINNET_RPC}"
+
+
+
+[etherscan]
+base_sepolia = { key = "${BASESCAN_API_KEY}" }
+eth_sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+abr_mainnet = { key = "${ARBSCAN_API_KEY}" }
+eth_mainnet = { key = "${ETHERSCAN_API_KEY}" }
+
